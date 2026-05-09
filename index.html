@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Mahasiswa Baru - UTS Pemrograman Web II</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f5f5;
+        padding: 24px;
+        color: #333;
+      }
+
+      /* Container Utama */
+      .app-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        background: white;
+        border-radius: 12px;
+        padding: 20px 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e0e0e0;
+      }
+
+      .header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+      }
+
+      .header-sub {
+        color: #7f8c8d;
+        font-size: 13px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #ecf0f1;
+      }
+
+      .university {
+        font-size: 14px;
+        color: #5d6d7e;
+        margin-bottom: 6px;
+      }
+
+      /* Kartu Form */
+      .form-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e0e0e0;
+      }
+
+      .form-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #3498db;
+        display: inline-block;
+      }
+
+      .info-rule {
+        background: #f8f9fa;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 24px;
+        font-size: 13px;
+        color: #5d6d7e;
+        border-left: 3px solid #3498db;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 6px;
+      }
+
+      .form-group label .required {
+        color: #e74c3c;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s;
+        background: white;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+      }
+
+      .nilai-group {
+        background: #fafbfc;
+        padding: 16px;
+        border-radius: 10px;
+        margin-top: 8px;
+      }
+
+      .nilai-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 12px;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #ecf0f1;
+      }
+
+      .btn {
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+      }
+
+      .btn-primary {
+        background: #3498db;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-1px);
+      }
+
+      .btn-danger {
+        background: #95a5a6;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #7f8c8d;
+      }
+
+      /* Tabel */
+      .table-container {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e0e0e0;
+        overflow-x: auto;
+      }
+
+      .table-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th {
+        background: #f8f9fa;
+        color: #4a5568;
+        font-weight: 600;
+        padding: 12px 8px;
+        border: 1px solid #e2e8f0;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+
+      td {
+        padding: 10px 8px;
+        border: 1px solid #e2e8f0;
+        color: #4a5568;
+      }
+
+      tr:hover {
+        background: #fafbfc;
+      }
+
+      /* Status Badge */
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge-lulus {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .badge-cadangan {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .badge-tidak {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      /* Summary Cards */
+      .summary-section {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .summary-card {
+        background: white;
+        border-radius: 12px;
+        padding: 18px 20px;
+        text-align: center;
+        border: 1px solid #e0e0e0;
+        transition: all 0.2s;
+      }
+
+      .summary-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .summary-number {
+        font-size: 32px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 6px;
+      }
+
+      .summary-label {
+        font-size: 13px;
+        color: #7f8c8d;
+        font-weight: 500;
+      }
+
+      .btn-delete {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .btn-delete:hover {
+        background: #c0392b;
+      }
+
+      .empty-row td {
+        text-align: center;
+        padding: 40px;
+        color: #95a5a6;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 11px;
+        color: #95a5a6;
+        padding: 16px;
+        border-top: 1px solid #ecf0f1;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 12px;
+        }
+
+        .form-card,
+        .table-container {
+          padding: 16px;
+        }
+
+        th,
+        td {
+          font-size: 11px;
+          padding: 6px 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <div class="header">
+        <h1>📋 Pendaftaran Mahasiswa Baru</h1>
+        <div class="university">
+          UNIVERSITAS PAMULANG | Fakultas Ilmu Komputer | Teknik Informatika S-1
+        </div>
+        <div class="header-sub">
+          UTS 2025/2026 - Pemrograman Web II (Dea Septin)
+        </div>
+      </div>
+
+      <!-- Form Input -->
+      <div class="form-card">
+        <div class="form-title">Input Data Pendaftar</div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>KODE PENDAFTARAN <span class="required">*</span></label>
+            <input type="text" id="kode" placeholder="Contoh: A2-101-9" />
+          </div>
+          <div class="form-group">
+            <label>NAMA LENGKAP <span class="required">*</span></label>
+            <input type="text" id="nama" placeholder="Nama lengkap pendaftar" />
+          </div>
+          <div class="form-group">
+            <label>JENIS KELAMIN</label>
+            <select id="jk">
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>NOMOR TELEPON</label>
+            <input type="text" id="telp" placeholder="Contoh: 08123456789" />
+          </div>
+          <div class="form-group">
+            <label>ASAL SEKOLAH</label>
+            <input type="text" id="asal_sekolah" placeholder="SMA / SMK / MA" />
+          </div>
+          <div class="form-group">
+            <label>PEKERJAAN ORANG TUA</label>
+            <input
+              type="text"
+              id="pekerjaan_ortu"
+              placeholder="PNS / Wiraswasta / dll"
+            />
+          </div>
+        </div>
+
+        <div class="nilai-group">
+          <div class="nilai-title">📝 Nilai Tes</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>MATEMATIKA</label>
+              <input
+                type="number"
+                id="mat"
+                step="any"
+                min="0"
+                max="100"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label>BAHASA INGGRIS</label>
+              <input
+                type="number"
+                id="ingg"
+                step="any"
+                min="0"
+                max="100"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label>PENGETAHUAN UMUM</label>
+              <input
+                type="number"
+                id="umum"
+                step="any"
+                min="0"
+                max="100"
+                value="0"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" id="btnTambah">
+            ➕ Tambah Pendaftar
+          </button>
+          <button class="btn btn-danger" id="btnResetTable">
+            🗑 Hapus Semua Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Data -->
+      <div class="table-container">
+        <div class="table-title">📊 Data Calon Mahasiswa</div>
+        <table id="tabelPendaftar">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama</th>
+              <th>JK</th>
+              <th>Telp</th>
+              <th>Asal Sekolah</th>
+              <th>Pek. Ortu</th>
+              <th>Tempat Tes</th>
+              <th>Bln Tes</th>
+              <th>Mat</th>
+              <th>Ingg</th>
+              <th>Umum</th>
+              <th>Rata-rata</th>
+              <th>Keterangan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPendaftar">
+            <tr class="empty-row">
+              <td colspan="14">Belum ada data pendaftar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary-section">
+        <div class="summary-card">
+          <div class="summary-number" id="jmlPendaftar">0</div>
+          <div class="summary-label">Total Pendaftar</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number" id="jmlLulus" style="color: #27ae60">
+            0
+          </div>
+          <div class="summary-label">✅ Lulus</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number" id="jmlCadangan" style="color: #f39c12">
+            0
+          </div>
+          <div class="summary-label">⏳ Cadangan</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-number" id="jmlTidakLulus" style="color: #e74c3c">
+            0
+          </div>
+          <div class="summary-label">❌ Tidak Lulus</div>
+        </div>
+      </div>
+
+      <div class="footer">Dibuat oleh Dea Cantik</div>
+    </div>
+
+    <script>
+      let daftarPendaftar = [];
+
+      function parseKode(kode) {
+        let tempatTes = "-";
+        let bulan = "-";
+        if (!kode) return { tempatTes: "?", bulan: "?" };
+        let parts = kode.split("-");
+        if (parts.length >= 1) {
+          let awal = parts[0];
+          if (awal.length >= 1) {
+            let gedungChar = awal.charAt(0).toUpperCase();
+            if (gedungChar === "A") tempatTes = "Gedung A";
+            else if (gedungChar === "B") tempatTes = "Gedung B";
+            else if (gedungChar === "V") tempatTes = "Viktor";
+            else tempatTes = "Gedung ?";
+          }
+        }
+        if (parts.length >= 3) {
+          bulan = parts[2];
+        } else if (parts.length === 2) {
+          bulan = parts[1];
+        }
+        return { tempatTes, bulan };
+      }
+
+      function getKeterangan(rata) {
+        if (rata >= 70) return "Lulus";
+        else if (rata >= 60) return "Cadangan";
+        else return "Tidak Lulus";
+      }
+
+      function getBadgeClass(keterangan) {
+        if (keterangan === "Lulus") return "badge-lulus";
+        if (keterangan === "Cadangan") return "badge-cadangan";
+        return "badge-tidak";
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById("tbodyPendaftar");
+
+        if (daftarPendaftar.length === 0) {
+          tbody.innerHTML =
+            '<tr class="empty-row"><td colspan="14">📭 Belum ada data pendaftar</td></tr>';
+          document.getElementById("jmlPendaftar").innerText = "0";
+          document.getElementById("jmlLulus").innerText = "0";
+          document.getElementById("jmlTidakLulus").innerText = "0";
+          document.getElementById("jmlCadangan").innerText = "0";
+          return;
+        }
+
+        let html = "";
+        let jmlLulus = 0,
+          jmlTidak = 0,
+          jmlCadangan = 0;
+
+        daftarPendaftar.forEach((item, idx) => {
+          if (item.keterangan === "Lulus") jmlLulus++;
+          else if (item.keterangan === "Tidak Lulus") jmlTidak++;
+          else if (item.keterangan === "Cadangan") jmlCadangan++;
+
+          html += `<tr>
+                        <td>${escapeHtml(item.kode)}</td>
+                        <td>${escapeHtml(item.nama)}</td>
+                        <td>${item.jk}</td>
+                        <td>${escapeHtml(item.telp)}</td>
+                        <td>${escapeHtml(item.asalSekolah)}</td>
+                        <td>${escapeHtml(item.pekerjaanOrtu)}</td>
+                        <td>${item.tempatTes}</td>
+                        <td>${item.bulanTes}</td>
+                        <td>${item.mat}</td>
+                        <td>${item.ingg}</td>
+                        <td>${item.umum}</td>
+                        <td><strong>${item.rata}</strong></td>
+                        <td><span class="badge ${getBadgeClass(item.keterangan)}">${item.keterangan}</span></td>
+                        <td><button class="btn-delete" onclick="hapusData(${idx})">Hapus</button></td>
+                     </tr>`;
+        });
+
+        tbody.innerHTML = html;
+        document.getElementById("jmlPendaftar").innerText =
+          daftarPendaftar.length;
+        document.getElementById("jmlLulus").innerText = jmlLulus;
+        document.getElementById("jmlTidakLulus").innerText = jmlTidak;
+        document.getElementById("jmlCadangan").innerText = jmlCadangan;
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "-";
+        return str.replace(/[&<>]/g, function (m) {
+          if (m === "&") return "&amp;";
+          if (m === "<") return "&lt;";
+          if (m === ">") return "&gt;";
+          return m;
+        });
+      }
+
+      function tambahPendaftar() {
+        let kode = document.getElementById("kode").value.trim();
+        let nama = document.getElementById("nama").value.trim();
+        let jk = document.getElementById("jk").value;
+        let telp = document.getElementById("telp").value.trim();
+        let asalSekolah = document.getElementById("asal_sekolah").value.trim();
+        let pekerjaanOrtu = document
+          .getElementById("pekerjaan_ortu")
+          .value.trim();
+        let mat = parseFloat(document.getElementById("mat").value);
+        let ingg = parseFloat(document.getElementById("ingg").value);
+        let umum = parseFloat(document.getElementById("umum").value);
+
+        if (kode === "") {
+          alert("Kode Pendaftaran harus diisi!");
+          return;
+        }
+        if (nama === "") {
+          alert("Nama Pendaftar harus diisi!");
+          return;
+        }
+        if (isNaN(mat) || isNaN(ingg) || isNaN(umum)) {
+          alert("Nilai tes harus diisi dengan angka!");
+          return;
+        }
+
+        let firstChar = kode.charAt(0).toUpperCase();
+        if (!["A", "B", "V"].includes(firstChar)) {
+          alert(
+            "Kode Pendaftaran harus diawali huruf A, B, atau V (Gedung A, Gedung B, atau Viktor)",
+          );
+          return;
+        }
+
+        const { tempatTes, bulan } = parseKode(kode);
+        let rataNum = (mat + ingg + umum) / 3;
+        let rata = rataNum.toFixed(2);
+        let keterangan = getKeterangan(rataNum);
+
+        let newData = {
+          kode: kode,
+          nama: nama,
+          jk: jk,
+          telp: telp,
+          asalSekolah: asalSekolah || "-",
+          pekerjaanOrtu: pekerjaanOrtu || "-",
+          mat: mat,
+          ingg: ingg,
+          umum: umum,
+          rata: rata,
+          keterangan: keterangan,
+          tempatTes: tempatTes,
+          bulanTes: bulan,
+        };
+
+        daftarPendaftar.push(newData);
+        renderTable();
+
+        document.getElementById("kode").value = "";
+        document.getElementById("nama").value = "";
+        document.getElementById("telp").value = "";
+        document.getElementById("asal_sekolah").value = "";
+        document.getElementById("pekerjaan_ortu").value = "";
+        document.getElementById("mat").value = "0";
+        document.getElementById("ingg").value = "0";
+        document.getElementById("umum").value = "0";
+        document.getElementById("jk").value = "L";
+      }
+
+      window.hapusData = function (idx) {
+        if (confirm("Hapus data pendaftar ini?")) {
+          daftarPendaftar.splice(idx, 1);
+          renderTable();
+        }
+      };
+
+      function resetSemuaData() {
+        if (confirm("Reset semua data pendaftar? Data akan hilang permanen.")) {
+          daftarPendaftar = [];
+          renderTable();
+        }
+      }
+
+      document
+        .getElementById("btnTambah")
+        .addEventListener("click", tambahPendaftar);
+      document
+        .getElementById("btnResetTable")
+        .addEventListener("click", resetSemuaData);
+
+      function initContohData() {
+        if (daftarPendaftar.length === 0) {
+          const contoh1 = {
+            kode: "A2-101-9",
+            nama: "Budi Santoso",
+            jk: "L",
+            telp: "08123456789",
+            asalSekolah: "SMA Negeri 1",
+            pekerjaanOrtu: "PNS",
+            mat: 85,
+            ingg: 78,
+            umum: 90,
+          };
+          const { tempatTes: t1, bulan: b1 } = parseKode(contoh1.kode);
+          let r1 = (contoh1.mat + contoh1.ingg + contoh1.umum) / 3;
+          daftarPendaftar.push({
+            ...contoh1,
+            rata: r1.toFixed(2),
+            keterangan: getKeterangan(r1),
+            tempatTes: t1,
+            bulanTes: b1,
+          });
+
+          const contoh2 = {
+            kode: "B1-205-6",
+            nama: "Siti Aisyah",
+            jk: "P",
+            telp: "0822334455",
+            asalSekolah: "SMK Informatika",
+            pekerjaanOrtu: "Wiraswasta",
+            mat: 65,
+            ingg: 62,
+            umum: 68,
+          };
+          const { tempatTes: t2, bulan: b2 } = parseKode(contoh2.kode);
+          let r2 = (contoh2.mat + contoh2.ingg + contoh2.umum) / 3;
+          daftarPendaftar.push({
+            ...contoh2,
+            rata: r2.toFixed(2),
+            keterangan: getKeterangan(r2),
+            tempatTes: t2,
+            bulanTes: b2,
+          });
+
+          const contoh3 = {
+            kode: "V3-309-5",
+            nama: "Rahmat Hidayat",
+            jk: "L",
+            telp: "0856778899",
+            asalSekolah: "MA Al-Falah",
+            pekerjaanOrtu: "Petani",
+            mat: 45,
+            ingg: 50,
+            umum: 48,
+          };
+          const { tempatTes: t3, bulan: b3 } = parseKode(contoh3.kode);
+          let r3 = (contoh3.mat + contoh3.ingg + contoh3.umum) / 3;
+          daftarPendaftar.push({
+            ...contoh3,
+            rata: r3.toFixed(2),
+            keterangan: getKeterangan(r3),
+            tempatTes: t3,
+            bulanTes: b3,
+          });
+
+          renderTable();
+        }
+      }
+
+      initContohData();
+    </script>
+  </body>
+</html>
